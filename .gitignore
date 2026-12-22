@@ -1,0 +1,14 @@
+/target
+
+.env
+.env.*
+!.env.example
+
+prices.json
+
+.idea/
+*.iml
+cmake-build-*/
+
+.DS_Store
+Thumbs.db
