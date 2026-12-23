@@ -1,14 +1,13 @@
+use anyhow::Context;
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::fs::File;
 use std::io::BufWriter;
-use anyhow::{Context};
-use serde::{Deserialize, Serialize};
-
 
 const FILE_PATH: &str = "prices.json";
 
 pub struct Config {
-    pub coin: Vec<String>
+    pub coin: Vec<String>,
 }
 
 impl Config {
@@ -17,7 +16,10 @@ impl Config {
             return Err("not enough arguments");
         }
 
-        let coin = args[1..].iter().map(|arg| Self::resolve_alias(arg)).collect();
+        let coin = args[1..]
+            .iter()
+            .map(|arg| Self::resolve_alias(arg))
+            .collect();
 
         Ok(Config { coin })
     }
@@ -43,7 +45,6 @@ pub async fn fetch_crypto_currency_price(
     api_key: String,
     currency: Vec<String>,
 ) -> anyhow::Result<()> {
-
     let mut results: HashMap<String, f64> = HashMap::new();
 
     for cn in currency {

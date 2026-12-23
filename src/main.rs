@@ -1,8 +1,7 @@
+use coin_checker::Config;
+use coin_checker::fetch_crypto_currency_price;
 use std::env;
 use std::process;
-use coin_checker::{Config};
-use coin_checker::{fetch_crypto_currency_price};
-
 
 #[tokio::main]
 async fn main() {
@@ -18,7 +17,7 @@ async fn main() {
     let handle = tokio::spawn(fetch_crypto_currency_price(api_key, config.coin));
 
     match handle.await {
-        Ok(Ok(())) => {},
+        Ok(Ok(())) => {}
         Ok(Err(e)) => eprintln!("{:?}", e),
         Err(e) => eprintln!("{:?}", e),
     }
