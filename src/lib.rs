@@ -42,7 +42,7 @@ type CryptoResponse = HashMap<String, Price>;
 pub async fn fetch_crypto_currency_price(
     api_key: String,
     currency: Vec<String>,
-) -> anyhow::Result<(), reqwest::Error> {
+) -> anyhow::Result<()> {
 
     let mut results: HashMap<String, f64> = HashMap::new();
 
@@ -64,12 +64,12 @@ pub async fn fetch_crypto_currency_price(
         }
     }
 
-    let _ = save_coins_prices(&results);
+    save_coins_prices(&results)?;
 
     Ok(())
 }
 
-fn save_coins_prices<T: Serialize>(data: &T) -> anyhow::Result<(), Box<dyn std::error::Error>> {
+fn save_coins_prices<HashMap: Serialize>(data: &HashMap) -> anyhow::Result<()> {
     let write_file = File::create(FILE_PATH)
         .with_context(|| format!("The file wasn't created {}", FILE_PATH))?;
     let mut writer = BufWriter::new(write_file);

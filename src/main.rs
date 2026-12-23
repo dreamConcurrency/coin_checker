@@ -1,4 +1,3 @@
-use tokio;
 use std::env;
 use std::process;
 use coin_checker::{Config};
